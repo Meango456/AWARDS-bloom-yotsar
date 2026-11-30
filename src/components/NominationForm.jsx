@@ -390,9 +390,9 @@ export default function NominationForm() {
                   </ul>
 
                   <p className="hint">
-                    Le Diamant de la soirée ne fait pas partie
-                    de ces nominations. Les votes pour cette
-                    distinction auront lieu le 24 décembre 2026,
+                    Le Diamant du gala ne fait pas partie
+                    de ces nominations. Les nominations  pour cette
+                    categorie auront lieu le 24 décembre 2026,
                     pendant la cérémonie.
                   </p>
 
