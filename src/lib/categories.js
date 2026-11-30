@@ -1,4 +1,3 @@
-
 export const CATEGORIES = [
   {
     key: 'entrepreneur',
@@ -41,6 +40,13 @@ export const CATEGORIES = [
     short: 'Solaire',
     desc: "La plus souriante, dont la bonne humeur illumine tout son entourage.",
     icon: 'sun',
+  },
+  {
+    key: 'badeur',
+    title: 'Meilleur badeur',
+    short: 'Badeur',
+    desc: "Celui ou celle qui a le meilleur sens de l'humour, crée la joie et fait rire tout le monde.",
+    icon: 'star',
   },
 ]
 export const NOMINATION_CATEGORIES = CATEGORIES.filter(
