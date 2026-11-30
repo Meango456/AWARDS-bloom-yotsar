@@ -6,9 +6,19 @@ import Icon from './Icon.jsx'
 
 const TOTAL_STEPS = NOMINATION_CATEGORIES.length + 2
 
+// Garde uniquement les chiffres et retire l'indicatif (+225 / 00225),
+// pour que « 07 01 02 03 04 » et « +225 0701020304 » comptent comme le même numéro.
+const normalizePhone = (value) => {
+  let digits = value.replace(/\D/g, '')
+  if (digits.startsWith('00')) digits = digits.slice(2)
+  if (digits.startsWith('225') && digits.length > 10) digits = digits.slice(3)
+  return digits
+}
+
 const empty = {
   first_name: '',
   last_name: '',
+  phone: '',
   ...Object.fromEntries(NOMINATION_CATEGORIES.map((c) => [c.key, ''])),
 }
 
@@ -43,6 +53,11 @@ export default function NominationForm() {
       e.last_name = 'Entrez votre nom'
     }
 
+    const phone = normalizePhone(data.phone)
+    if (phone.length < 8 || phone.length > 15) {
+      e.phone = 'Entrez un numéro de téléphone valide'
+    }
+
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -72,11 +87,12 @@ export default function NominationForm() {
     setSending(true)
     setServerError('')
 
-    // Seules les cinq nominations classiques sont envoyées.
+    // Seules les nominations classiques sont envoyées.
     // La catégorie Diamant est exclue.
     const payload = {
       first_name: data.first_name.trim(),
       last_name: data.last_name.trim(),
+      phone: normalizePhone(data.phone),
 
       ...Object.fromEntries(
         NOMINATION_CATEGORIES.map((c) => [
@@ -104,7 +120,7 @@ export default function NominationForm() {
 
           if (error.code === '23505') {
             setServerError(
-              'Cette adresse email a déjà été utilisée. Un seul envoi par personne.'
+              'Ce numéro de téléphone a déjà été utilisé. Un seul envoi par personne.'
             )
           } else if (
             error.code === 'PGRST205' ||
@@ -279,6 +295,19 @@ export default function NominationForm() {
                       />
                     </Field>
                   </div>
+
+                  <Field label="Numéro de téléphone" error={errors.phone}>
+                    <input
+                      type="tel"
+                      inputMode="tel"
+                      value={data.phone}
+                      onChange={(e) =>
+                        set('phone', e.target.value)
+                      }
+                      autoComplete="tel"
+                      placeholder="Ex. 07 01 02 03 04"
+                    />
+                  </Field>
                 </>
               )}
 
@@ -429,4 +458,4 @@ function Field({ label, error, children }) {
       {error && <span className="error">{error}</span>}
     </label>
   )
-    }
+}
