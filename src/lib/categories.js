@@ -28,11 +28,11 @@ export const CATEGORIES = [
     icon: 'star',
   },
   {
-    key: 'diamant',
-    title: 'Diamant de la soirée',
-    short: 'Diamant',
-    desc: "La personne la mieux habillée de la soirée : un diamant pour elle, un diamant pour lui. Les votes auront lieu le 24 décembre 2026, pendant la cérémonie.",
-    icon: 'gem',
+    key: 'badeur',
+    title: 'Meilleur badeur',
+    short: 'Badeur',
+    desc: "Celui ou celle qui a le meilleur sens de l'humour, crée la joie et fait rire tout le monde.",
+    icon: 'star',
   },
   {
     key: 'solaire',
@@ -42,11 +42,11 @@ export const CATEGORIES = [
     icon: 'sun',
   },
   {
-    key: 'badeur',
-    title: 'Meilleur badeur',
-    short: 'Badeur',
-    desc: "Celui ou celle qui a le meilleur sens de l'humour, crée la joie et fait rire tout le monde.",
-    icon: 'star',
+    key: 'diamant',
+    title: 'Diamant du gala',
+    short: 'Diamant',
+    desc: "La personne la mieux habillée de la soirée : un diamant pour elle, un diamant pour lui. Les nominations pour cette categorie auront lieu le 24 décembre 2026, pendant la cérémonie.",
+    icon: 'gem',
   },
 ]
 export const NOMINATION_CATEGORIES = CATEGORIES.filter(
@@ -71,7 +71,7 @@ export const WELCOME = {
 }
 
 export const DIAMANT = {
-  title: 'Diamant de la soirée',
+  title: 'Diamant du gala',
   desc: 'La personne la mieux habillée de la soirée : un diamant pour elle, un diamant pour lui.',
   icon: 'gem',
   demoOpensAt: '2026-12-24T18:00:00Z',
