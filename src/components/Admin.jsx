@@ -167,32 +167,6 @@ function Dashboard() {
               </h3>
               {c.list.length === 0 && <p className="hint">Aucune nomination pour le moment.</p>}
               <ol className="rank">
-                {c.list.slice(0, 8).map((n, i) => (
+                {c.list.map((n, i) => (
                   <li key={n.name}>
                     <div className="rank-line">
-                      <span className="rank-pos">{i + 1}</span>
-                      <span className="rank-name">{n.name}</span>
-                      <span className="rank-votes">{n.votes}</span>
-                    </div>
-                    <div className="bar">
-                      <motion.i
-                        initial={{ width: 0 }}
-                        animate={{ width: `${(n.votes / max) * 100}%` }}
-                        transition={{ duration: 0.8, delay: i * 0.05 }}
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              {c.list.length > 8 && <p className="hint">+ {c.list.length - 8} autres dans l'export Excel</p>}
-            </section>
-          )
-        })}
-      </div>
-
-      <a className="admin-link" href="#/">
-        ← Retour au site
-      </a>
-    </div>
-  )
-}
