@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react'
 import Particles from './components/Particles.jsx'
 import Hero from './components/Hero.jsx'
 import Categories from './components/Categories.jsx'
-import NominationForm from './components/NominationForm.jsx'
 import Admin from './components/Admin.jsx'
 import { EVENT } from './lib/categories.js'
 
@@ -39,7 +38,7 @@ export default function App() {
 
           <Categories />
 
-          <NominationForm />
+          
 
           <footer className="footer">
             <img
