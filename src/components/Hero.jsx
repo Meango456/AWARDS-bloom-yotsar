@@ -53,9 +53,7 @@ export default function Hero() {
         <span>{EVENT.place}</span>
       </motion.div>
 
-      <motion.a {...fade(1.3)} href="#nominer" className="btn btn-gold">
-        Faire mes nominations
-      </motion.a>
+    
 
       <div className="scroll-cue" aria-hidden="true">
         <span />
